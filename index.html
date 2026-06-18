@@ -1,0 +1,285 @@
+```html
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistem Kejohanan Balapan & Padang 2026</title>
+
+<style>
+
+body{
+font-family:Arial,sans-serif;
+background:#f5f6fa;
+margin:0;
+padding:20px;
+}
+
+header{
+background:#0d6efd;
+color:white;
+padding:20px;
+border-radius:10px;
+text-align:center;
+}
+
+.menu{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:15px;
+margin-top:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 2px 8px rgba(0,0,0,.1);
+text-align:center;
+cursor:pointer;
+}
+
+.card:hover{
+transform:scale(1.03);
+}
+
+.dashboard{
+margin-top:30px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:15px;
+}
+
+table th{
+background:#0d6efd;
+color:white;
+padding:10px;
+}
+
+table td{
+padding:10px;
+text-align:center;
+border:1px solid #ddd;
+}
+
+.johan{
+margin-top:20px;
+padding:20px;
+background:gold;
+font-size:24px;
+font-weight:bold;
+text-align:center;
+border-radius:10px;
+}
+
+footer{
+margin-top:30px;
+text-align:center;
+color:#666;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🏆 Sistem Pemarkahan Kejohanan Balapan & Padang 2026</h1>
+<h3>Sekolah Kebangsaan</h3>
+</header>
+
+<div class="menu">
+
+<div class="card" onclick="alert('Modul Import Peserta Akan Dibina')">
+📥 Import Peserta
+</div>
+
+<div class="card" onclick="alert('Modul Pendaftaran Acara Akan Dibina')">
+🏃 Pendaftaran Acara
+</div>
+
+<div class="card" onclick="alert('Modul Keputusan Akan Dibina')">
+🥇 Input Keputusan
+</div>
+
+<div class="card" onclick="alert('Modul Laporan Akan Dibina')">
+📄 Laporan
+</div>
+
+</div>
+
+<div class="dashboard">
+
+<h2>📊 Dashboard Markah Rumah Sukan</h2>
+
+<table>
+
+<tr>
+<th>Rumah</th>
+<th>Emas</th>
+<th>Perak</th>
+<th>Gangsa</th>
+<th>Jumlah Markah</th>
+</tr>
+
+<tr>
+<td>🔴 MERAH</td>
+<td id="merahEmas">0</td>
+<td id="merahPerak">0</td>
+<td id="merahGangsa">0</td>
+<td id="merahJumlah">0</td>
+</tr>
+
+<tr>
+<td>🔵 BIRU</td>
+<td id="biruEmas">0</td>
+<td id="biruPerak">0</td>
+<td id="biruGangsa">0</td>
+<td id="biruJumlah">0</td>
+</tr>
+
+<tr>
+<td>🟡 KUNING</td>
+<td id="kuningEmas">0</td>
+<td id="kuningPerak">0</td>
+<td id="kuningGangsa">0</td>
+<td id="kuningJumlah">0</td>
+</tr>
+
+<tr>
+<td>🟢 HIJAU</td>
+<td id="hijauEmas">0</td>
+<td id="hijauPerak">0</td>
+<td id="hijauGangsa">0</td>
+<td id="hijauJumlah">0</td>
+</tr>
+
+</table>
+
+<div class="johan" id="johan">
+
+🏆 JOHAN KESELURUHAN : BELUM DITENTUKAN
+
+</div>
+
+</div>
+
+<footer>
+
+Kejohanan Balapan & Padang 2026
+
+</footer>
+
+<script>
+
+if(!localStorage.getItem("rumahSukan")){
+
+const rumahSukan = {
+
+MERAH:{
+emas:0,
+perak:0,
+gangsa:0
+},
+
+BIRU:{
+emas:0,
+perak:0,
+gangsa:0
+},
+
+KUNING:{
+emas:0,
+perak:0,
+gangsa:0
+},
+
+HIJAU:{
+emas:0,
+perak:0,
+gangsa:0
+}
+
+};
+
+localStorage.setItem(
+"rumahSukan",
+JSON.stringify(rumahSukan)
+);
+
+}
+
+paparDashboard();
+
+function paparDashboard(){
+
+const data = JSON.parse(
+localStorage.getItem("rumahSukan")
+);
+
+let markah = {};
+
+for(let rumah in data){
+
+markah[rumah] =
+(data[rumah].emas * 5)+
+(data[rumah].perak * 3)+
+(data[rumah].gangsa * 1);
+
+}
+
+document.getElementById("merahEmas").innerText=data.MERAH.emas;
+document.getElementById("merahPerak").innerText=data.MERAH.perak;
+document.getElementById("merahGangsa").innerText=data.MERAH.gangsa;
+document.getElementById("merahJumlah").innerText=markah.MERAH;
+
+document.getElementById("biruEmas").innerText=data.BIRU.emas;
+document.getElementById("biruPerak").innerText=data.BIRU.perak;
+document.getElementById("biruGangsa").innerText=data.BIRU.gangsa;
+document.getElementById("biruJumlah").innerText=markah.BIRU;
+
+document.getElementById("kuningEmas").innerText=data.KUNING.emas;
+document.getElementById("kuningPerak").innerText=data.KUNING.perak;
+document.getElementById("kuningGangsa").innerText=data.KUNING.gangsa;
+document.getElementById("kuningJumlah").innerText=markah.KUNING;
+
+document.getElementById("hijauEmas").innerText=data.HIJAU.emas;
+document.getElementById("hijauPerak").innerText=data.HIJAU.perak;
+document.getElementById("hijauGangsa").innerText=data.HIJAU.gangsa;
+document.getElementById("hijauJumlah").innerText=markah.HIJAU;
+
+let johanRumah = "";
+let johanMarkah = 0;
+
+for(let rumah in markah){
+
+if(markah[rumah] > johanMarkah){
+
+johanRumah = rumah;
+johanMarkah = markah[rumah];
+
+}
+
+}
+
+if(johanMarkah > 0){
+
+document.getElementById("johan").innerHTML=
+"🏆 JOHAN KESELURUHAN : " +
+johanRumah +
+" (" +
+johanMarkah +
+" MARKAH)";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
+```
