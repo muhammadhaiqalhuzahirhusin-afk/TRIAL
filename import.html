@@ -1,0 +1,316 @@
+```html
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Import Peserta</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+<style>
+
+body{
+font-family:Arial,sans-serif;
+background:#f4f6f9;
+padding:20px;
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h1{
+text-align:center;
+}
+
+button{
+padding:10px 20px;
+background:#0d6efd;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#0b5ed7;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+table th{
+background:#0d6efd;
+color:white;
+padding:10px;
+}
+
+table td{
+border:1px solid #ddd;
+padding:8px;
+}
+
+.summary{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:10px;
+margin-top:20px;
+}
+
+.box{
+padding:15px;
+border-radius:10px;
+color:white;
+font-weight:bold;
+text-align:center;
+}
+
+.merah{background:#dc3545;}
+.biru{background:#0d6efd;}
+.kuning{background:#ffc107;color:black;}
+.hijau{background:#198754;}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📥 Import Peserta Kejohanan 2026</h1>
+
+<input type="file" id="excelFile" accept=".xlsx,.xls">
+
+<button onclick="importExcel()">
+Import Excel
+</button>
+
+<button onclick="location.href='index.html'">
+Kembali Dashboard
+</button>
+
+<div class="summary">
+
+<div class="box merah">
+🔴 MERAH
+<br>
+<span id="jumlahMerah">0</span>
+</div>
+
+<div class="box biru">
+🔵 BIRU
+<br>
+<span id="jumlahBiru">0</span>
+</div>
+
+<div class="box kuning">
+🟡 KUNING
+<br>
+<span id="jumlahKuning">0</span>
+</div>
+
+<div class="box hijau">
+🟢 HIJAU
+<br>
+<span id="jumlahHijau">0</span>
+</div>
+
+</div>
+
+<table id="tablePeserta">
+
+<thead>
+
+<tr>
+<th>Bil</th>
+<th>Nama Peserta</th>
+<th>Rumah</th>
+<th>Tahun</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+</tbody>
+
+</table>
+
+</div>
+
+<script>
+
+function importExcel(){
+
+const fileInput =
+document.getElementById("excelFile");
+
+if(fileInput.files.length === 0){
+
+alert("Sila pilih fail Excel");
+
+return;
+
+}
+
+const file = fileInput.files[0];
+
+const reader = new FileReader();
+
+reader.onload = function(e){
+
+const data = new Uint8Array(e.target.result);
+
+const workbook =
+XLSX.read(data,{type:'array'});
+
+const sheetName =
+workbook.SheetNames[0];
+
+const worksheet =
+workbook.Sheets[sheetName];
+
+const json =
+XLSX.utils.sheet_to_json(worksheet);
+
+let peserta = [];
+
+json.forEach(row=>{
+
+let nama =
+row["NAMA"] ||
+row["Nama"] ||
+row["nama"] ||
+"";
+
+let rumah =
+row["RUMAH"] ||
+row["Rumah"] ||
+row["rumah"] ||
+"";
+
+let tahun =
+row["TAHUN"] ||
+row["Tahun"] ||
+row["tahun"] ||
+"";
+
+if(nama !== ""){
+
+peserta.push({
+
+nama:nama,
+rumah:rumah,
+tahun:tahun
+
+});
+
+}
+
+});
+
+localStorage.setItem(
+"peserta",
+JSON.stringify(peserta)
+);
+
+paparPeserta();
+
+alert(
+peserta.length +
+" peserta berjaya diimport."
+);
+
+};
+
+reader.readAsArrayBuffer(file);
+
+}
+
+function paparPeserta(){
+
+const peserta =
+JSON.parse(
+localStorage.getItem("peserta")
+) || [];
+
+const tbody =
+document.querySelector(
+"#tablePeserta tbody"
+);
+
+tbody.innerHTML="";
+
+let merah=0;
+let biru=0;
+let kuning=0;
+let hijau=0;
+
+peserta.forEach((p,index)=>{
+
+tbody.innerHTML += `
+
+<tr>
+
+<td>${index+1}</td>
+
+<td>${p.nama}</td>
+
+<td>${p.rumah}</td>
+
+<td>${p.tahun}</td>
+
+</tr>
+
+`;
+
+let rumah =
+String(p.rumah)
+.toUpperCase();
+
+if(rumah.includes("MERAH")) merah++;
+
+if(rumah.includes("BIRU")) biru++;
+
+if(rumah.includes("KUNING")) kuning++;
+
+if(rumah.includes("HIJAU")) hijau++;
+
+});
+
+document.getElementById(
+"jumlahMerah"
+).innerText = merah;
+
+document.getElementById(
+"jumlahBiru"
+).innerText = biru;
+
+document.getElementById(
+"jumlahKuning"
+).innerText = kuning;
+
+document.getElementById(
+"jumlahHijau"
+).innerText = hijau;
+
+}
+
+paparPeserta();
+
+</script>
+
+</body>
+</html>
+```
